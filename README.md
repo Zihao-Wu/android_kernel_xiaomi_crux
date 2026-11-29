@@ -7,12 +7,22 @@
 本分支在上游基础上做了一处关键内核改动，并附带一套 **只改 boot 分区**、在此内核上跑通
 Droidspaces / Docker / Linux 服务的完整实战文档。
 
+## 前置：先刷开发版 + Root
+
+内核编译和 Droidspaces 的前提是设备已 root。本机实际流程是
+**先刷 MIUI 21.8.2 开发版（Android 11），再用 TWRP 3.3.1 + Magisk 25.2 取得 root**
+（不是直接对 Android 10 root）。完整步骤、工具（Magisk 25.2 的 magiskboot 工具集）
+和下载链接见 👉 **[root/README.md](root/README.md)**。
+
+分支版本要点：开发版 21.8.2 / Android 11 / 内核 4.14.180-perf+ / Magisk 25.2（su -V = 25200）。
+
 ## 本 fork 的改动
 
 | 文件 | 改动 |
 |---|---|
 | `kernel/cgroup/cgroup.c` | +5 行：恢复 cgroup v1 文件前缀处理（`CGRP_ROOT_NOPREFIX` 时创建 `subsys.file` 链接），供 Droidspaces / LXC 容器识别 cgroup 文件。上游 v3.1.1 不含此补丁。 |
 | `crux-droidspaces/` | 完整实战资料（脚本 / 配置 / 文档 / 内核补丁），共 91 个文件，已脱敏。 |
+| `root/` | Root 前置流程 + Magisk 25.2 工具集 + 下载链接。 |
 
 ## 成果
 
@@ -22,10 +32,10 @@ Droidspaces / Docker / Linux 服务的完整实战文档。
 - 常驻服务：AdGuard Home、Uptime Kuma、Homepage、Portainer、规则 httpd
 - 原生 WiFi 可用：Magisk 模块 bind-mount 同树编译并签名的 `.ko`，不改内核、不走 USB 网络
 
-## 完整文档
+## 完整文档导航
 
-👉 **[crux-droidspaces/README.md](crux-droidspaces/README.md)** — 项目总览、全流程、目录结构、设计决策、风险提示
-
+- **[root/README.md](root/README.md)** — 刷开发版 + TWRP + Magisk 25.2 root 的完整流程（从这里开始）
+- **[crux-droidspaces/README.md](crux-droidspaces/README.md)** — 项目总览、全流程、目录结构、设计决策、风险提示
 - [下载清单](crux-droidspaces/docs/01-download-list.md) — 编译/刷机需要哪些文件
 - [排障记录](crux-droidspaces/docs/02-troubleshooting-log.md) — 从卡 logo 到 WiFi 修复的全部踩坑与结论
 - [脚本说明](crux-droidspaces/scripts/README.md) — 编译 → 打包 → 刷机的验收标准
