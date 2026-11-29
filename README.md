@@ -16,6 +16,10 @@ Droidspaces / Docker / Linux 服务的完整实战文档。
 
 分支版本要点：开发版 21.8.2 / Android 11 / 内核 4.14.180-perf+ / Magisk 25.2（su -V = 25200）。
 
+![Magisk 25.2 已取得 root](assets/03-magisk-root.jpg)
+
+*Magisk App 显示当前版本 25.2（25200），Zygisk/Ramdisk 均为否——这是手动修补 boot 后的正常状态。*
+
 ## 本 fork 的改动
 
 | 文件 | 改动 |
@@ -31,6 +35,16 @@ Droidspaces / Docker / Linux 服务的完整实战文档。
 - 在 Droidspaces 的 Debian 12 容器里跑起 `dockerd`（overlay2 + host 网络）
 - 常驻服务：AdGuard Home、Uptime Kuma、Homepage、Portainer、规则 httpd
 - 原生 WiFi 可用：Magisk 模块 bind-mount 同树编译并签名的 `.ko`，不改内核、不走 USB 网络
+
+### 运行截图
+
+**系统参数** — MIUI 12.5 21.8.2 开发版 / Android 11 / 内核 `4.14.357-perf`：
+
+![系统参数：Android 11 开发版与自编译内核](assets/01-system-info.jpg)
+
+**Droidspaces 主页** — 后端已安装、DAEMON 运行中、1 个容器运行中：
+
+![Droidspaces 主页：容器运行中](assets/02-droidspaces.jpg)
 
 ## 完整文档导航
 
