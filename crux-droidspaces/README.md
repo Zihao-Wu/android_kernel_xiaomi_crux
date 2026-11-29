@@ -12,6 +12,16 @@
 - **原生 WiFi 可用**：用 Magisk 模块 bind-mount 同树编译并签名的 `.ko`，不改内核、不走 USB 网络
 - 所有容器 `--restart unless-stopped`，重启 debian12 后自动拉起
 
+### 运行截图
+
+**系统参数** — MIUI 12.5 21.8.2 开发版 / Android 11 / 内核 `4.14.357-perf`：
+
+![系统参数：Android 11 开发版与自编译内核](../assets/01-system-info.jpg)
+
+**Droidspaces 主页** — 后端已安装、DAEMON 运行中，1 个容器正在运行：
+
+![Droidspaces 主页：容器运行中](../assets/02-droidspaces.jpg)
+
 ## 为什么只改 boot
 
 不动 `xbl`/`abl`/`modem`/`vendor` 等分区，风险可控：出问题只需刷回原厂 `boot.img` 即可恢复。
