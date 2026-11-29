@@ -13,6 +13,10 @@
 | Bootloader | 已解锁（`verifiedbootstate=orange`） |
 | 关键前提 | **先升到开发版，再 root**；顺序不能反 |
 
+![Magisk 25.2 已取得 root](../assets/03-magisk-root.jpg)
+
+*Magisk App 显示当前 25.2（25200），Zygisk/Ramdisk 均为否——手动修补 boot 后的正常状态。*
+
 > ⚠️ 刷机有风险。操作前必须备份（尤其 persist/modem 分区），并准备好能救砖的线刷包。本记录仅供个人设备参考。
 
 ## 整体顺序
