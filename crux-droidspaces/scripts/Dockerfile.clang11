@@ -1,0 +1,35 @@
+FROM debian:bullseye-slim
+
+ARG DEBIAN_MIRROR=mirrors.tuna.tsinghua.edu.cn
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# 这棵树的 build.config.common 要求 clang-r383902（AOSP clang 11.0.5）。
+# 上一轮用的是 Debian clang-13，属于「未验证的版本跳跃」——clang 12 起对
+# arm64 默认开启 -moutline-atomics，4.14 的 Makefile 完全不认识这个开关，
+# 而且在 -mgeneral-regs-only 下极易编出行为异常的原子操作序列。
+# 这一版换成 bullseye 的 clang-11，尽量贴近树作者验证过的工具链。
+RUN set -eux; \
+    sed -i "s|deb.debian.org|${DEBIAN_MIRROR}|g" /etc/apt/sources.list; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+      build-essential bc bison flex libssl-dev libelf-dev \
+      device-tree-compiler python3 cpio zip unzip \
+      xz-utils zstd rsync git ca-certificates file wget curl \
+      gcc-aarch64-linux-gnu libc6-dev-arm64-cross binutils-aarch64-linux-gnu \
+      gcc-arm-linux-gnueabihf libc6-dev-armhf-cross binutils-arm-linux-gnueabihf \
+      clang-11 lld-11 llvm-11; \
+    rm -rf /var/lib/apt/lists/*; \
+    ln -sf /usr/bin/clang-11        /usr/local/bin/clang; \
+    ln -sf /usr/bin/clang++-11      /usr/local/bin/clang++; \
+    ln -sf /usr/bin/ld.lld-11       /usr/local/bin/ld.lld; \
+    ln -sf /usr/bin/llvm-ar-11      /usr/local/bin/llvm-ar; \
+    ln -sf /usr/bin/llvm-nm-11      /usr/local/bin/llvm-nm; \
+    ln -sf /usr/bin/llvm-objcopy-11 /usr/local/bin/llvm-objcopy; \
+    ln -sf /usr/bin/llvm-objdump-11 /usr/local/bin/llvm-objdump; \
+    ln -sf /usr/bin/llvm-strip-11   /usr/local/bin/llvm-strip; \
+    ln -sf /usr/bin/llvm-readelf-11 /usr/local/bin/llvm-readelf; \
+    clang --version; ld.lld --version
+
+WORKDIR /build
+CMD ["/bin/bash"]

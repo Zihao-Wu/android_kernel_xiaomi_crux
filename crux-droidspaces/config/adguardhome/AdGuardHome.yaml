@@ -1,0 +1,90 @@
+http:
+  enabled: true
+  address: 0.0.0.0:3000
+  session_ttl: 720h0m0s
+  pprof:
+    enabled: false
+    port: 6060
+  tls:
+    enabled: false
+    server_name: ""
+    force_https: false
+    port_https: 443
+    port_dns_over_tls: 853
+    allow_unencrypted_doh: false
+    certificate_chain: ""
+    private_key: ""
+    certificate_path: ""
+    private_key_path: ""
+dns:
+  bind_hosts:
+    - 0.0.0.0
+  port: 53
+  anonymize_client_ip: false
+  protection_enabled: true
+  blocking_mode: default
+  blocking_ipv4: ""
+  blocking_ipv6: ""
+  blocked_response_ttl: 10
+  parental_block_host: family.block.ec2.adguard-dns.com
+  safebrowsing_block_host: stdblock.adguard-dns.com
+  cache_enabled: true
+  cache_size: 4194304
+  cache_optimistic: false
+  dnscrypt_enabled: false
+  edns_client_subnet:
+    enabled: false
+  dnssec_enabled: false
+  disable_ipv6: false
+  upstream_dns:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+    - 223.5.5.5
+    - 119.29.29.29
+  bootstrap_dns: 223.5.5.5
+  fallback_dns: []
+  upstream_dns_file: ""
+  filtering_enabled: true
+  filters_update_interval: 24
+  blocked_services: []
+  filters:
+    - enabled: true
+      url: file:///opt/adguardhome/rules/Black.txt
+      name: 平稳版黑名单(52万)
+      id: 1
+      last_update: "2026-11-29T00:00:00Z"
+      checksum: ""
+    - enabled: true
+      url: file:///opt/adguardhome/rules/White.txt
+      name: 平稳版白名单(5410)
+      id: 2
+      last_update: "2026-11-29T00:00:00Z"
+      checksum: ""
+    - enabled: true
+      url: file:///opt/adguardhome/rules/ok.txt
+      name: BlueSkyXN补充白名单
+      id: 3
+      last_update: "2026-11-29T00:00:00Z"
+      checksum: ""
+  whitelist_filters: []
+  user_rules: []
+  dhcp:
+    enabled: false
+  clients:
+    persistent: []
+    runtime_sources:
+      whois: true
+      arp: true
+      rdns: true
+      dhcp: true
+      hosts: true
+  local_domain_name: lan
+  resolvconf:
+    enabled: false
+  hostsfile_enabled: false
+  local_ptr_upstreams: []
+web:
+  username: admin
+  password: <BCRYPT_HASH>
+  session_ttl: 720h0m0s
+  readonly: false

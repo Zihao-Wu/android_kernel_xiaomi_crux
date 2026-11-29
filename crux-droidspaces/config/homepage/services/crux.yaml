@@ -1,0 +1,8 @@
+# Server metadata for Homepage widget
+server:
+  type: debian12 on Crux (Mi 9 Pro 5G)
+  icon: mdi-cellphone
+  cpu: true
+  memory: true
+  disk: /
+  uptime: true

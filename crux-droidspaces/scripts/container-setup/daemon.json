@@ -1,0 +1,10 @@
+{
+  "storage-driver": "overlay2",
+  "iptables": false,
+  "ip6tables": false,
+  "bridge": "none",
+  "exec-opts": ["native.cgroupdriver=cgroupfs"],
+  "log-driver": "json-file",
+  "log-opts": { "max-size": "10m", "max-file": "3" },
+  "live-restore": true
+}

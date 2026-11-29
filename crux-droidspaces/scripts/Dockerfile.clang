@@ -1,0 +1,45 @@
+FROM debian:bookworm-slim
+
+ARG DEBIAN_MIRROR=mirrors.tuna.tsinghua.edu.cn
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# 这棵树（android_kernel_xiaomi_crux-3.1.1，OpenELA 4.14 加固版）的
+# build.config.common 明确要求：
+#     CC=clang
+#     LD=ld.lld
+#     CROSS_COMPILE=aarch64-linux-gnu-   （binutils 用 GNU 的）
+# 之前用 GCC 12 编是硬啃：drivers/char/rdbg.c 的 -Werror=designated-init
+# 是 GCC 专属诊断，clang 根本不报，导致为了编过被迫关掉 6 个驱动。
+#
+# AOSP 原配是 clang-r383902（clang 11），这里用 Debian 的 clang-13：
+# 同为 clang 11/12 世代，对 4.14 的兼容性最好；clang-14+ 对 4.14 太新。
+RUN set -eux; \
+    if [ -f /etc/apt/sources.list.d/debian.sources ]; then \
+      sed -i "s|deb.debian.org|${DEBIAN_MIRROR}|g" /etc/apt/sources.list.d/debian.sources; \
+    fi; \
+    if [ -f /etc/apt/sources.list ]; then \
+      sed -i "s|deb.debian.org|${DEBIAN_MIRROR}|g" /etc/apt/sources.list; \
+    fi; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+      build-essential bc bison flex libssl-dev libelf-dev \
+      device-tree-compiler python3 cpio zip unzip \
+      xz-utils zstd rsync git ca-certificates file wget curl \
+      gcc-aarch64-linux-gnu libc6-dev-arm64-cross binutils-aarch64-linux-gnu \
+      gcc-arm-linux-gnueabihf libc6-dev-armhf-cross binutils-arm-linux-gnueabihf \
+      clang-13 lld-13 llvm-13; \
+    rm -rf /var/lib/apt/lists/*; \
+    ln -sf /usr/bin/clang-13        /usr/local/bin/clang; \
+    ln -sf /usr/bin/clang++-13      /usr/local/bin/clang++; \
+    ln -sf /usr/bin/ld.lld-13       /usr/local/bin/ld.lld; \
+    ln -sf /usr/bin/llvm-ar-13      /usr/local/bin/llvm-ar; \
+    ln -sf /usr/bin/llvm-nm-13      /usr/local/bin/llvm-nm; \
+    ln -sf /usr/bin/llvm-objcopy-13 /usr/local/bin/llvm-objcopy; \
+    ln -sf /usr/bin/llvm-objdump-13 /usr/local/bin/llvm-objdump; \
+    ln -sf /usr/bin/llvm-strip-13   /usr/local/bin/llvm-strip; \
+    ln -sf /usr/bin/llvm-readelf-13 /usr/local/bin/llvm-readelf; \
+    clang --version; ld.lld --version
+
+WORKDIR /build
+CMD ["/bin/bash"]

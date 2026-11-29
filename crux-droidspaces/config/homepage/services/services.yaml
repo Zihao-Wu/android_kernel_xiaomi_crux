@@ -1,0 +1,40 @@
+# Crux Home Lab - Service Dashboard
+# Homepage config: https://gethomepage.dev/configs/services/
+
+- Network:
+    - AdGuard Home:
+        href: http://<PHONE_IP>:3000/
+        description: 全屋 DNS 去广告
+        icon: shield-check
+        server: crux
+        widget:
+          type: adguardhome
+          url: http://<PHONE_IP>:3000
+          username: admin
+          password: CHANGE_ME_ADGUARD_PW
+    - Uptime Kuma:
+        href: http://<PHONE_IP>:3001/
+        description: 服务健康监控
+        icon: activity
+        server: crux
+    - Router:
+        href: http://192.168.3.1/
+        description: 家庭网关
+        icon: router
+
+- System:
+    - Portainer:
+        href: http://<PHONE_IP>:9000/
+        description: Docker 容器管理
+        icon: docker
+        server: crux
+    - Tailscale:
+        href: https://login.tailscale.com/admin/machines
+        description: 零配置异地组网
+        icon: network
+        server: crux
+    - Rules HTTP:
+        href: http://<PHONE_IP>:8081/Black.txt
+        description: AdGuard 规则文件服务
+        icon: file-text
+        server: crux
